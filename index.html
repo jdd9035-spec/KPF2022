@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!-- 분석 결과 리포트의 화면 틀: __DATA__ 자리에 아래 형식의 JSON을 넣으면 사례별 차트·표·해석을 보여주는 파일
+{"case01": {"title": "제목", "type": "bar(비율) | point(평균±95% CI) | coef(회귀계수)", "n": 100, "unit": "%", "scale5": false,
+            "groups": ["집단"], "series": [{"name": "계열", "values": [1.0], "lo": [0.9], "hi": [1.1]}],
+            "table": {"columns": ["열"], "rows": [["값"]]}, "text": ["해석 문장"]}}
+lo·hi는 point와 coef에만 쓴다. 5점 척도 평균이면 scale5를 true로 둔다. JSON 안의 "</"는 "<\/"로 바꿔 넣는다. -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2022 언론수용자 조사 분석 리포트</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+<style>
+:root { color-scheme: light dark; --page: #f9f9f9; --surface: #fff; --ink: #191919; --ink2: #666; --grid: #e7e7e7; --axis: #c2c2c2;
+        --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2; --s8: #ec4647; }
+@media (prefers-color-scheme: dark) {
+  :root { --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c; --grid: #303030; --axis: #474747;
+          --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s8: #eb6263; }
+}
+body { margin: 0; display: flex; min-height: 100vh; word-break: keep-all; background: var(--page); color: var(--ink); font: 15px/1.6 system-ui, "Malgun Gothic", sans-serif; }
+nav { flex: 0 0 270px; box-sizing: border-box; padding: 20px 12px; background: var(--surface); border-right: 1px solid var(--grid); }
+nav button { display: block; width: 100%; padding: 8px 10px; border: 0; border-radius: 6px; background: none; color: var(--ink); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+nav button:disabled { color: var(--ink2); cursor: default; }
+nav button:hover:enabled, nav button[aria-current] { background: var(--grid); }
+nav button[aria-current] { font-weight: 600; }
+main { flex: 1; min-width: 0; max-width: 960px; padding: 24px 32px; }
+figure, section { margin: 0 0 20px; padding: 20px; background: var(--surface); border: 1px solid var(--grid); border-radius: 8px; overflow-x: auto; }
+h1 { margin: 0 10px 12px; font-size: 16px; } h2 { margin: 0 0 12px; font-size: 20px; } h3 { margin: 0 0 8px; font-size: 16px; }
+figcaption { color: var(--ink2); font-size: 13px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+@media (max-width: 760px) { body { flex-direction: column; } nav { flex: none; max-height: 220px; overflow-y: auto; } main { padding: 16px; } }
+</style>
+</head>
+<body>
+<nav><h1>2022 언론수용자 조사</h1></nav>
+<main>
+  <figure><h2 id="title"></h2><div id="chart"></div><figcaption id="source"></figcaption></figure>
+  <section><h3>결과표</h3><table id="table"></table></section>
+  <section><h3>해석</h3><div id="text"></div></section>
+</main>
+<script id="data" type="application/json">{"case01": {"title": "사람들은 어떤 매체로 뉴스를 이용하는가?", "type": "bar", "n": 58936, "unit": "%", "groups": ["텔레비전", "인터넷 포털", "온라인 동영상 플랫폼", "메신저 서비스", "종이신문", "SNS", "라디오"], "series": [{"name": "뉴스 이용률", "values": [80.6, 71.0, 18.5, 10.8, 10.2, 6.4, 5.0]}], "table": {"columns": ["매체", "이용자 수", "이용률(%)", "표준편차"], "rows": [["텔레비전", 47527, "80.6", "0.395"], ["인터넷 포털", 41831, "71.0", "0.454"], ["온라인 동영상 플랫폼", 10887, "18.5", "0.388"], ["메신저 서비스", 6358, "10.8", "0.310"], ["종이신문", 6000, "10.2", "0.302"], ["SNS", 3769, "6.4", "0.245"], ["라디오", 2946, "5.0", "0.218"]]}, "text": ["뉴스 이용률은 텔레비전(80.6%)이 가장 높고 인터넷 포털(71.0%)이 뒤를 이었으며, 라디오(5.0%)가 가장 낮았다.", "한 사람이 뉴스를 이용한 매체는 평균 2.04개이고 72.0%가 2개 이하여서, 뉴스 이용은 소수 매체에 집중되어 있다.", "검정: Cochran's Q(6) = 176,922.3, p < .001, 효과크기 Q/[n(k-1)] = 0.5, n = 58,936", "비가중 결과이므로 전국 추정치로 인용하지 않는다. 같은 가구원이 함께 조사되어 p값보다 효과크기를 중심으로 읽는다."], "검정통계량": {"이름": "Cochran's Q", "값": 176922.3, "자유도": 6, "p": "< .001"}, "효과크기": {"이름": "Q/[n(k-1)]", "값": 0.5}, "news_count": {"groups": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "values": [4.1, 30.4, 37.5, 18.0, 6.5, 2.6, 0.7, 0.2, 0.1, null], "평균": 2.04, "표준편차": 1.15, "n": 58936}}, "case02": {"title": "연령대별 뉴스 이용 매체는 다른가?", "type": "bar", "n": 58936, "unit": "%", "groups": ["20대", "30대", "40대", "50대", "60대", "70세 이상"], "groups_n": [5882, 8637, 9843, 13185, 12324, 9065], "series": [{"name": "텔레비전", "values": [47.7, 69.1, 79.7, 86.9, 90.3, 91.7]}, {"name": "인터넷 포털", "values": [89.8, 91.4, 90.1, 80.1, 60.6, 19.5]}, {"name": "온라인 동영상 플랫폼", "values": [20.9, 23.5, 24.5, 21.0, 15.6, 5.6]}], "table": {"columns": ["연령대", "n", "텔레비전", "인터넷 포털", "온라인 동영상 플랫폼"], "rows": [["20대", 5882, "47.7% (2,805)", "89.8% (5,281)", "20.9% (1,232)"], ["30대", 8637, "69.1% (5,971)", "91.4% (7,892)", "23.5% (2,031)"], ["40대", 9843, "79.7% (7,845)", "90.1% (8,866)", "24.5% (2,415)"], ["50대", 13185, "86.9% (11,459)", "80.1% (10,560)", "21.0% (2,775)"], ["60대", 12324, "90.3% (11,130)", "60.6% (7,463)", "15.6% (1,926)"], ["70세 이상", 9065, "91.7% (8,317)", "19.5% (1,769)", "5.6% (508)"]]}, "text": ["이용률이 가장 높은 연령대는 매체마다 달랐다: 텔레비전 70세 이상 91.7%(최저 20대 47.7%), 인터넷 포털 30대 91.4%(최저 70세 이상 19.5%), 온라인 동영상 플랫폼 40대 24.5%(최저 70세 이상 5.6%).", "연령대와의 관련성은 인터넷 포털(V=0.542)에서 가장 크고 온라인 동영상 플랫폼(V=0.161)에서 가장 작았다.", "검정(Bonferroni 보정, n = 58,936): 텔레비전 χ²(5) = 6,616.5, p < .001, V = 0.335; 인터넷 포털 χ²(5) = 17,332.4, p < .001, V = 0.542; 온라인 동영상 플랫폼 χ²(5) = 1,530.9, p < .001, V = 0.161", "비가중 결과이므로 전국 추정치로 인용하지 않는다. 같은 가구원이 함께 조사되어 p값보다 효과크기를 중심으로 읽는다."], "검정통계량": {"텔레비전": {"이름": "카이제곱", "값": 6616.5, "자유도": 5, "보정p": "< .001"}, "인터넷 포털": {"이름": "카이제곱", "값": 17332.4, "자유도": 5, "보정p": "< .001"}, "온라인 동영상 플랫폼": {"이름": "카이제곱", "값": 1530.9, "자유도": 5, "보정p": "< .001"}}, "효과크기": {"텔레비전": {"이름": "Cramér's V", "값": 0.335}, "인터넷 포털": {"이름": "Cramér's V", "값": 0.542}, "온라인 동영상 플랫폼": {"이름": "Cramér's V", "값": 0.161}}}, "case07": {"title": "뉴스 이용량과 언론 신뢰도는 관련이 있는가?", "type": "point", "scale5": true, "n": 58936, "unit": "점", "groups": ["0개", "1개", "2개", "3개", "4개", "5개 이상"], "groups_n": [2404, 17936, 22092, 10596, 3807, 2101], "series": [{"name": "언론 신뢰도", "values": [3.14, 3.23, 3.19, 3.12, 3.12, 3.12], "lo": [3.1, 3.22, 3.18, 3.1, 3.09, 3.08], "hi": [3.18, 3.24, 3.21, 3.13, 3.15, 3.16]}, {"name": "언론 평가 지수", "values": [3.22, 3.34, 3.31, 3.28, 3.28, 3.25], "lo": [3.18, 3.33, 3.3, 3.27, 3.26, 3.22], "hi": [3.25, 3.35, 3.32, 3.29, 3.31, 3.28]}], "table": {"columns": ["이용 매체 수", "n", "언론 신뢰도 평균 [95% CI]", "언론 평가 지수 평균 [95% CI]"], "rows": [["0개", 2404, "3.14 [3.10, 3.18]", "3.22 [3.18, 3.25]"], ["1개", 17936, "3.23 [3.22, 3.24]", "3.34 [3.33, 3.35]"], ["2개", 22092, "3.19 [3.18, 3.21]", "3.31 [3.30, 3.32]"], ["3개", 10596, "3.12 [3.10, 3.13]", "3.28 [3.27, 3.29]"], ["4개", 3807, "3.12 [3.09, 3.15]", "3.28 [3.26, 3.31]"], ["5개 이상", 2101, "3.12 [3.08, 3.16]", "3.25 [3.22, 3.28]"]]}, "text": ["뉴스 이용 매체 수와 언론 신뢰도의 상관은 r=-0.037(설명력 0.14%), 언론 평가 지수와는 r=-0.021(설명력 0.04%)로, 크기는 각각 '거의 없음', '거의 없음' 수준이다.", "연령을 통제하면 r은 각각 -0.029, -0.012이며, 상관은 인과관계를 뜻하지 않는다.", "검정(Bonferroni 보정, n = 58,936): news_count × ev_trust r = -0.037 [-0.045, -0.029], p < .001, ρ = -0.039, r² = 0.0014; news_count × press_index r = -0.021 [-0.029, -0.013], p < .001, ρ = -0.023, r² = 0.0004", "비가중 결과이므로 전국 추정치로 인용하지 않는다. 같은 가구원이 함께 조사되어 p값보다 효과크기를 중심으로 읽는다."], "검정통계량": {"news_count × ev_trust": {"Pearson_r": -0.037, "95%CI": "[-0.045, -0.029]", "보정p_r": "< .001", "Spearman_rho": -0.039, "보정p_rho": "< .001"}, "news_count × press_index": {"Pearson_r": -0.021, "95%CI": "[-0.029, -0.013]", "보정p_r": "< .001", "Spearman_rho": -0.023, "보정p_rho": "< .001"}, "news_count × age": {"Pearson_r": -0.212, "95%CI": "[-0.219, -0.204]", "보정p_r": "< .001", "Spearman_rho": -0.237, "보정p_rho": "< .001"}, "age × ev_trust": {"Pearson_r": 0.038, "95%CI": "[0.030, 0.046]", "보정p_r": "< .001", "Spearman_rho": 0.038, "보정p_rho": "< .001"}, "age × press_index": {"Pearson_r": 0.047, "95%CI": "[0.039, 0.055]", "보정p_r": "< .001", "Spearman_rho": 0.046, "보정p_rho": "< .001"}}, "효과크기": {"news_count × ev_trust": {"이름": "r²", "값": 0.0014}, "news_count × press_index": {"이름": "r²", "값": 0.0004}, "news_count × age": {"이름": "r²", "값": 0.0448}, "age × ev_trust": {"이름": "r²", "값": 0.0014}, "age × press_index": {"이름": "r²", "값": 0.0022}}, "편상관_연령통제": {"ev_trust": -0.029, "press_index": -0.012}}}</script>
+<script>
+const DATA = JSON.parse(document.getElementById("data").textContent);
+const $ = id => document.getElementById(id);
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const fmt = v => v == null ? "표본 부족" : typeof v === "number" ? v.toLocaleString("ko-KR", { maximumFractionDigits: 20 }) : v;
+const add = (parent, tag, text) => { const e = document.createElement(tag); e.textContent = text; parent.append(e); return e; };
+const color = i => css(`--s${i + 1}`);
+
+// 공통: 가로축은 값, 세로축은 집단
+const frame = (d, xAxis, series, tip) => ({
+  textStyle: { fontFamily: "system-ui, 'Malgun Gothic', sans-serif" }, animation: false, series,
+  grid: { left: 28, right: 64, top: d.series.length > 1 ? 40 : 12, bottom: 28, containLabel: true },
+  legend: { show: d.series.length > 1, top: 0, left: 0, textStyle: { color: css("--ink2") } },
+  tooltip: { renderMode: "richText", formatter: tip },
+  xAxis: { type: "value", name: d.unit, nameLocation: "end", nameTextStyle: { color: css("--ink2") }, axisLabel: { color: css("--ink2") }, splitLine: { lineStyle: { color: css("--grid") } }, ...xAxis },
+  yAxis: { type: "category", data: d.groups, inverse: true, axisTick: { show: false }, axisLabel: { color: css("--ink") }, axisLine: { onZero: false, lineStyle: { color: css("--axis") } } },
+});
+// 공통: 점과 신뢰구간 선 (lo·hi가 없으면 점만, 값이 null이면 '표본 부족')
+const dots = (d, xAxis, extra = {}) => frame(d, xAxis, d.series.map((s, k) => ({
+  name: s.name, type: "custom", itemStyle: { color: color(k) }, encode: { x: [0, 2, 3], y: 1 }, ...(k ? {} : extra),
+  data: d.groups.map((g, i) => [s.values[i], i, s.lo?.[i], s.hi?.[i]]),
+  renderItem: (p, api) => {
+    const i = p.dataIndex, dy = (k - (d.series.length - 1) / 2) * 16, v = s.values[i], lo = s.lo?.[i], hi = s.hi?.[i];
+    const y = api.coord([0, i])[1] + dy, x = n => api.coord([n, i])[0];
+    if (v == null) return { type: "text", style: { x: p.coordSys.x + 6, y, text: fmt(v), fill: css("--ink2"), verticalAlign: "middle" } };
+    const line = { type: "line", shape: { x1: x(lo), x2: x(hi), y1: y, y2: y }, style: { stroke: color(k), lineWidth: 2 } };
+    const dot = { type: "circle", shape: { cx: x(v), cy: y, r: 5 }, style: { fill: color(k), stroke: css("--surface"), lineWidth: 2 } };
+    return { type: "group", children: lo == null || hi == null ? [dot] : [line, dot] };
+  },
+})), ({ seriesIndex: k, dataIndex: i }) => {
+  const s = d.series[k], ci = s.lo?.[i] == null || s.hi?.[i] == null ? "" : `\n95% CI [${fmt(s.lo[i])}, ${fmt(s.hi[i])}]`;
+  return `${d.groups[i]} · ${s.name}\n${fmt(s.values[i])}${ci}`;
+});
+
+const charts = {
+  bar: d => frame(d, { min: 0 }, d.series.map((s, k) => ({
+    name: s.name, type: "bar", barMaxWidth: 20, barGap: "12%", itemStyle: { color: color(k), borderRadius: [0, 4, 4, 0] },
+    label: { position: "right", color: css("--ink"), formatter: p => fmt(s.values[p.dataIndex]) },
+    data: s.values.map(v => ({ value: v ?? 0, label: { show: v == null || d.series.length === 1 } })),
+  })), p => `${p.name} · ${p.seriesName}\n${fmt(d.series[p.seriesIndex].values[p.dataIndex])}`),
+  point: d => dots(d, d.scale5 ? { min: 1, max: 5, interval: 1 } : { scale: true }),
+  coef: d => dots(d, {}, { markLine: { silent: true, symbol: "none", label: { show: false }, lineStyle: { type: "solid", color: css("--ink2") }, data: [{ xAxis: 0 }] } }),
+};
+
+let chart, current;
+function show(key) {
+  const d = DATA[key];
+  current = key;
+  document.querySelectorAll("nav button").forEach(b => b.toggleAttribute("aria-current", b.dataset.key === key));
+  $("title").textContent = d.title;
+  $("source").textContent = `출처: 한국언론진흥재단 2022 언론수용자 조사(개인용), n=${fmt(d.n)}`;
+  $("chart").style.height = `${d.groups.length * (d.series.length * 18 + 20) + 80}px`;
+  chart?.dispose();
+  chart = echarts.init($("chart"));
+  chart.setOption(charts[d.type](d));
+  $("table").replaceChildren();
+  const head = add($("table"), "tr", "");
+  d.table.columns.forEach(c => add(head, "th", c));
+  d.table.rows.forEach(r => { const tr = add($("table"), "tr", ""); r.forEach(v => add(tr, "td", fmt(v))); });
+  $("text").replaceChildren();
+  d.text.forEach(t => add($("text"), "p", t));
+}
+
+for (let i = 1; i <= 15; i++) {
+  const no = String(i).padStart(2, "0"), key = `case${no}`;
+  const b = add(document.querySelector("nav"), "button", `${no}. ${DATA[key]?.title ?? "(결과 없음)"}`);
+  b.dataset.key = key;
+  b.disabled = !DATA[key];
+  b.onclick = () => show(key);
+}
+show(Object.keys(DATA).sort()[0]);
+addEventListener("resize", () => chart.resize());
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => show(current));
+</script>
+</body>
+</html>
